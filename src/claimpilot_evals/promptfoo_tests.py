@@ -1,11 +1,28 @@
 """Generate promptfoo/tests.yaml from the golden set (one test per case)."""
+import os
 from pathlib import Path
 
 import yaml
 
 from .decision_eval import LABELS
 
-ROOT = Path(__file__).resolve().parents[2]
+
+def _root() -> Path:
+    """Repo root: the source checkout, or the mounted copy when installed in the evals container.
+
+    Installed as a package, __file__ points into site-packages, so the checkout is found from the
+    working directory instead (/work/claimpilot-evals in docker-compose). CLAIMPILOT_EVALS_ROOT overrides.
+    """
+    env = os.getenv("CLAIMPILOT_EVALS_ROOT")
+    candidates = [Path(env)] if env else []
+    candidates += [Path(__file__).resolve().parents[2], Path.cwd(), Path.cwd() / "claimpilot-evals"]
+    for c in candidates:
+        if (c / "golden").is_dir() or (c / "reports").is_dir():
+            return c
+    return candidates[0]
+
+
+ROOT = _root()
 
 
 def main() -> None:
