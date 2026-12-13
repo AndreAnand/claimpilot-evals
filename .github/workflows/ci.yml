@@ -40,6 +40,13 @@ jobs:
       - name: Promptfoo
         working-directory: claimpilot-platform
         run: make promptfoo
+      - name: Stack logs on failure
+        if: failure()
+        working-directory: claimpilot-platform
+        run: |
+          docker compose ps
+          docker compose logs --tail 60 phoenix agent
+          docker compose exec -T agent python -c "import urllib.request as u; r = u.urlopen('http://phoenix:6006/v1/projects'); print(r.status, r.read()[:300])" || true
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
