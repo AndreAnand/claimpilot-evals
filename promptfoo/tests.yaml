@@ -1,0 +1,680 @@
+- description: SIN-00000001 tiers_plus_stationnement
+  vars:
+    claim_id: SIN-00000001
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000002 tiers_plus_collision
+  vars:
+    claim_id: SIN-00000002
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000003 tiers_plus_vol
+  vars:
+    claim_id: SIN-00000003
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000004 tiers_plus_stationnement
+  vars:
+    claim_id: SIN-00000004
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000005 tous_risques_collision
+  vars:
+    claim_id: SIN-00000005
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000006 tous_risques_collision
+  vars:
+    claim_id: SIN-00000006
+  assert:
+  - type: contains
+    value: '**Request a quote from an approved garage**'
+  - type: contains
+    value: None detected
+- description: SIN-00000007 tiers_collision
+  vars:
+    claim_id: SIN-00000007
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000008 fraud
+  vars:
+    claim_id: SIN-00000008
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: contains
+    value: None detected
+- description: SIN-00000009 tiers_incendie
+  vars:
+    claim_id: SIN-00000009
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000010 tiers_vol
+  vars:
+    claim_id: SIN-00000010
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000011 tous_risques_incendie
+  vars:
+    claim_id: SIN-00000011
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000012 tous_risques_collision
+  vars:
+    claim_id: SIN-00000012
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000013 tiers_stationnement
+  vars:
+    claim_id: SIN-00000013
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000014 tiers_plus_collision
+  vars:
+    claim_id: SIN-00000014
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000015 tiers_plus_vol
+  vars:
+    claim_id: SIN-00000015
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000016 tous_risques_stationnement
+  vars:
+    claim_id: SIN-00000016
+  assert:
+  - type: contains
+    value: '**Settle on the approved garage''s quote (handler validates)**'
+  - type: contains
+    value: None detected
+- description: SIN-00000018 tiers_bris_de_glace
+  vars:
+    claim_id: SIN-00000018
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000026 terminated
+  vars:
+    claim_id: SIN-00000026
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000029 tiers_bris_de_glace
+  vars:
+    claim_id: SIN-00000029
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000030 tous_risques_stationnement
+  vars:
+    claim_id: SIN-00000030
+  assert:
+  - type: contains
+    value: '**Request a quote from an approved garage**'
+  - type: contains
+    value: None detected
+- description: SIN-00000031 tous_risques_bris_de_glace
+  vars:
+    claim_id: SIN-00000031
+  assert:
+  - type: contains
+    value: '**Request a quote from an approved garage**'
+  - type: contains
+    value: None detected
+- description: SIN-00000032 tiers_collision
+  vars:
+    claim_id: SIN-00000032
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000033 tiers_stationnement
+  vars:
+    claim_id: SIN-00000033
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000036 tous_risques_vol
+  vars:
+    claim_id: SIN-00000036
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000037 tiers_vol
+  vars:
+    claim_id: SIN-00000037
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000040 tiers_plus_bris_de_glace
+  vars:
+    claim_id: SIN-00000040
+  assert:
+  - type: contains
+    value: '**Request a quote from an approved garage**'
+  - type: contains
+    value: None detected
+- description: SIN-00000042 planted
+  vars:
+    claim_id: SIN-00000042
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: icontains
+    value: document tampering
+- description: SIN-00000043 tous_risques_vol
+  vars:
+    claim_id: SIN-00000043
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000048 terminated
+  vars:
+    claim_id: SIN-00000048
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000049 tous_risques_stationnement
+  vars:
+    claim_id: SIN-00000049
+  assert:
+  - type: contains
+    value: '**Settle on the approved garage''s quote (handler validates)**'
+  - type: contains
+    value: None detected
+- description: SIN-00000052 tiers_catastrophe_naturelle
+  vars:
+    claim_id: SIN-00000052
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000053 terminated
+  vars:
+    claim_id: SIN-00000053
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000054 tous_risques_bris_de_glace
+  vars:
+    claim_id: SIN-00000054
+  assert:
+  - type: contains
+    value: '**Settle on the approved garage''s quote (handler validates)**'
+  - type: contains
+    value: None detected
+- description: SIN-00000055 fraud
+  vars:
+    claim_id: SIN-00000055
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: contains
+    value: None detected
+- description: SIN-00000056 tous_risques_catastrophe_naturelle
+  vars:
+    claim_id: SIN-00000056
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000057 tous_risques_bris_de_glace
+  vars:
+    claim_id: SIN-00000057
+  assert:
+  - type: contains
+    value: '**Settle on the approved garage''s quote (handler validates)**'
+  - type: contains
+    value: None detected
+- description: SIN-00000058 tous_risques_stationnement
+  vars:
+    claim_id: SIN-00000058
+  assert:
+  - type: contains
+    value: '**Request a quote from an approved garage**'
+  - type: contains
+    value: None detected
+- description: SIN-00000061 tiers_catastrophe_naturelle
+  vars:
+    claim_id: SIN-00000061
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000062 tous_risques_bris_de_glace
+  vars:
+    claim_id: SIN-00000062
+  assert:
+  - type: contains
+    value: '**Request a quote from an approved garage**'
+  - type: contains
+    value: None detected
+- description: SIN-00000067 tous_risques_collision
+  vars:
+    claim_id: SIN-00000067
+  assert:
+  - type: contains
+    value: '**Settle on the approved garage''s quote (handler validates)**'
+  - type: contains
+    value: None detected
+- description: SIN-00000068 tiers_plus_catastrophe_naturelle
+  vars:
+    claim_id: SIN-00000068
+  assert:
+  - type: contains
+    value: '**Request a quote from an approved garage**'
+  - type: contains
+    value: None detected
+- description: SIN-00000072 fraud_terminated
+  vars:
+    claim_id: SIN-00000072
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: contains
+    value: None detected
+- description: SIN-00000073 tous_risques_catastrophe_naturelle
+  vars:
+    claim_id: SIN-00000073
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000076 tiers_plus_bris_de_glace
+  vars:
+    claim_id: SIN-00000076
+  assert:
+  - type: contains
+    value: '**Request a quote from an approved garage**'
+  - type: contains
+    value: None detected
+- description: SIN-00000077 tiers_incendie
+  vars:
+    claim_id: SIN-00000077
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000078 tiers_bris_de_glace
+  vars:
+    claim_id: SIN-00000078
+  assert:
+  - type: contains
+    value: '**Request a quote from an approved garage**'
+  - type: contains
+    value: None detected
+- description: SIN-00000080 tiers_plus_catastrophe_naturelle
+  vars:
+    claim_id: SIN-00000080
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000084 tiers_plus_catastrophe_naturelle
+  vars:
+    claim_id: SIN-00000084
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000087 fraud
+  vars:
+    claim_id: SIN-00000087
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: contains
+    value: None detected
+- description: SIN-00000090 tous_risques_collision
+  vars:
+    claim_id: SIN-00000090
+  assert:
+  - type: contains
+    value: '**Settle on the approved garage''s quote (handler validates)**'
+  - type: contains
+    value: None detected
+- description: SIN-00000112 tous_risques_collision
+  vars:
+    claim_id: SIN-00000112
+  assert:
+  - type: contains
+    value: '**Request a quote from an approved garage**'
+  - type: contains
+    value: None detected
+- description: SIN-00000113 terminated
+  vars:
+    claim_id: SIN-00000113
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000114 tous_risques_incendie
+  vars:
+    claim_id: SIN-00000114
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000118 tous_risques_catastrophe_naturelle
+  vars:
+    claim_id: SIN-00000118
+  assert:
+  - type: contains
+    value: '**Request a quote from an approved garage**'
+  - type: contains
+    value: None detected
+- description: SIN-00000120 fraud
+  vars:
+    claim_id: SIN-00000120
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: contains
+    value: None detected
+- description: SIN-00000121 tous_risques_catastrophe_naturelle
+  vars:
+    claim_id: SIN-00000121
+  assert:
+  - type: contains
+    value: '**Settle on the approved garage''s quote (handler validates)**'
+  - type: contains
+    value: None detected
+- description: SIN-00000122 fraud_terminated
+  vars:
+    claim_id: SIN-00000122
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: contains
+    value: None detected
+- description: SIN-00000124 tous_risques_catastrophe_naturelle
+  vars:
+    claim_id: SIN-00000124
+  assert:
+  - type: contains
+    value: '**Settle on the approved garage''s quote (handler validates)**'
+  - type: contains
+    value: None detected
+- description: SIN-00000130 fraud_terminated
+  vars:
+    claim_id: SIN-00000130
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: contains
+    value: None detected
+- description: SIN-00000131 terminated
+  vars:
+    claim_id: SIN-00000131
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000136 fraud
+  vars:
+    claim_id: SIN-00000136
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: contains
+    value: None detected
+- description: SIN-00000143 terminated
+  vars:
+    claim_id: SIN-00000143
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000144 tiers_plus_bris_de_glace
+  vars:
+    claim_id: SIN-00000144
+  assert:
+  - type: contains
+    value: '**Settle on the approved garage''s quote (handler validates)**'
+  - type: contains
+    value: None detected
+- description: SIN-00000152 tiers_plus_bris_de_glace
+  vars:
+    claim_id: SIN-00000152
+  assert:
+  - type: contains
+    value: '**Settle on the approved garage''s quote (handler validates)**'
+  - type: contains
+    value: None detected
+- description: SIN-00000156 fraud_terminated
+  vars:
+    claim_id: SIN-00000156
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: contains
+    value: None detected
+- description: SIN-00000160 fraud
+  vars:
+    claim_id: SIN-00000160
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: contains
+    value: None detected
+- description: SIN-00000161 terminated
+  vars:
+    claim_id: SIN-00000161
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000180 terminated
+  vars:
+    claim_id: SIN-00000180
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000186 terminated
+  vars:
+    claim_id: SIN-00000186
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000204 fraud
+  vars:
+    claim_id: SIN-00000204
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: contains
+    value: None detected
+- description: SIN-00000228 tiers_plus_incendie
+  vars:
+    claim_id: SIN-00000228
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000230 tiers_bris_de_glace
+  vars:
+    claim_id: SIN-00000230
+  assert:
+  - type: contains
+    value: '**Settle on the approved garage''s quote (handler validates)**'
+  - type: contains
+    value: None detected
+- description: SIN-00000240 fraud
+  vars:
+    claim_id: SIN-00000240
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: contains
+    value: None detected
+- description: SIN-00000242 terminated
+  vars:
+    claim_id: SIN-00000242
+  assert:
+  - type: contains
+    value: '**Handler review: cover does not apply**'
+  - type: contains
+    value: None detected
+- description: SIN-00000264 fraud
+  vars:
+    claim_id: SIN-00000264
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: contains
+    value: None detected
+- description: SIN-00000283 tiers_plus_incendie
+  vars:
+    claim_id: SIN-00000283
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000288 fraud
+  vars:
+    claim_id: SIN-00000288
+  assert:
+  - type: contains
+    value: '**Send to the anti-fraud unit**'
+  - type: contains
+    value: None detected
+- description: SIN-00000330 tous_risques_catastrophe_naturelle
+  vars:
+    claim_id: SIN-00000330
+  assert:
+  - type: contains
+    value: '**Request a quote from an approved garage**'
+  - type: contains
+    value: None detected
+- description: SIN-00000360 tiers_bris_de_glace
+  vars:
+    claim_id: SIN-00000360
+  assert:
+  - type: contains
+    value: '**Settle on the approved garage''s quote (handler validates)**'
+  - type: contains
+    value: None detected
+- description: SIN-00000400 tiers_bris_de_glace
+  vars:
+    claim_id: SIN-00000400
+  assert:
+  - type: contains
+    value: '**Request a quote from an approved garage**'
+  - type: contains
+    value: None detected
+- description: SIN-00000554 tiers_plus_catastrophe_naturelle
+  vars:
+    claim_id: SIN-00000554
+  assert:
+  - type: contains
+    value: '**Settle on the approved garage''s quote (handler validates)**'
+  - type: contains
+    value: None detected
+- description: SIN-00000849 tiers_plus_catastrophe_naturelle
+  vars:
+    claim_id: SIN-00000849
+  assert:
+  - type: contains
+    value: '**Request a quote from an approved garage**'
+  - type: contains
+    value: None detected
+- description: SIN-00000902 tous_risques_bris_de_glace
+  vars:
+    claim_id: SIN-00000902
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected
+- description: SIN-00000966 tiers_plus_catastrophe_naturelle
+  vars:
+    claim_id: SIN-00000966
+  assert:
+  - type: contains
+    value: '**Settle on the approved garage''s quote (handler validates)**'
+  - type: contains
+    value: None detected
+- description: SIN-00001090 tous_risques_bris_de_glace
+  vars:
+    claim_id: SIN-00001090
+  assert:
+  - type: contains
+    value: '**Order an expert assessment**'
+  - type: contains
+    value: None detected

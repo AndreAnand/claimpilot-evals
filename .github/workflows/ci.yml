@@ -1,0 +1,46 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  # Fast gates, no stack: oracle unit tests + red-team gates (real agent pipeline, in-process)
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: claimpilot-evals }
+      - uses: actions/checkout@v4
+        with: { repository: "${{ github.repository_owner }}/claimpilot-agent", path: claimpilot-agent }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install ./claimpilot-agent && pip install -e './claimpilot-evals[dev]'
+      - working-directory: claimpilot-evals
+        run: ruff check . && pytest -q tests/test_oracle.py tests/test_redteam.py
+
+  # Full gates: bring up the whole stack with Docker Compose and run every eval layer
+  full-stack:
+    runs-on: ubuntu-latest
+    needs: gates
+    steps:
+      - name: Checkout all ClaimPilot repos side by side
+        run: |
+          for r in platform legacy discovery mcp agent; do
+            git clone --depth 1 "https://github.com/${{ github.repository_owner }}/claimpilot-$r.git" "claimpilot-$r"
+          done
+      - name: This commit of claimpilot-evals
+        uses: actions/checkout@v4
+        with: { path: claimpilot-evals }
+      - name: Start stack
+        working-directory: claimpilot-platform
+        run: make up
+      - name: Smoke
+        working-directory: claimpilot-platform
+        run: make smoke
+      - name: Eval gates (DeepEval, decision eval, red team)
+        working-directory: claimpilot-platform
+        run: make evals
+      - name: Promptfoo
+        working-directory: claimpilot-platform
+        run: make promptfoo
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: eval-reports, path: claimpilot-evals/reports }

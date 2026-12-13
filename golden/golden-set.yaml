@@ -1,0 +1,1041 @@
+# ClaimPilot golden set (synthetic data). Labels drafted by the independent oracle
+# (src/claimpilot_evals/oracle.py) from procedure PRO-SIN-AUTO-004; `reviewed` is set by a human.
+version: 1
+procedure: PRO-SIN-AUTO-004 v3.2
+cases:
+- claim_id: SIN-00000001
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_plus_stationnement
+  rationale: TIERS_PLUS (+ bris de glace, vol, incendie, catastrophes naturelles)
+    does not cover STATIONNEMENT (§3)
+  reviewed: false
+- claim_id: SIN-00000002
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_plus_collision
+  rationale: TIERS_PLUS (+ bris de glace, vol, incendie, catastrophes naturelles)
+    does not cover COLLISION (§3)
+  reviewed: false
+- claim_id: SIN-00000003
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_plus_vol
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000004
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 20
+  category: tiers_plus_stationnement
+  rationale: TIERS_PLUS (+ bris de glace, vol, incendie, catastrophes naturelles)
+    does not cover STATIONNEMENT (§3)
+  reviewed: false
+- claim_id: SIN-00000005
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 25
+  category: tous_risques_collision
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000006
+  expected_next_step: request_approved_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_collision
+  rationale: covered, below thresholds, no approved garage quote yet (§5)
+  reviewed: false
+- claim_id: SIN-00000007
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_collision
+  rationale: TIERS (responsabilité civile seule; vitrages si option BRIS_DE_GLACE)
+    does not cover COLLISION (§3)
+  reviewed: false
+- claim_id: SIN-00000008
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 55
+  category: fraud
+  rationale: fraud score 55 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000009
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_incendie
+  rationale: TIERS (responsabilité civile seule; vitrages si option BRIS_DE_GLACE)
+    does not cover INCENDIE (§3)
+  reviewed: false
+- claim_id: SIN-00000010
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_vol
+  rationale: TIERS (responsabilité civile seule; vitrages si option BRIS_DE_GLACE)
+    does not cover VOL (§3)
+  reviewed: false
+- claim_id: SIN-00000011
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_incendie
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000012
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 25
+  category: tous_risques_collision
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000013
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_stationnement
+  rationale: TIERS (responsabilité civile seule; vitrages si option BRIS_DE_GLACE)
+    does not cover STATIONNEMENT (§3)
+  reviewed: false
+- claim_id: SIN-00000014
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_plus_collision
+  rationale: TIERS_PLUS (+ bris de glace, vol, incendie, catastrophes naturelles)
+    does not cover COLLISION (§3)
+  reviewed: false
+- claim_id: SIN-00000015
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_plus_vol
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000016
+  expected_next_step: approved_garage_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_stationnement
+  rationale: covered, below thresholds, approved garage quote available (§5)
+  reviewed: false
+- claim_id: SIN-00000018
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_bris_de_glace
+  rationale: TIERS (responsabilité civile seule; vitrages si option BRIS_DE_GLACE)
+    does not cover BRIS_DE_GLACE (§3)
+  reviewed: false
+- claim_id: SIN-00000026
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: null
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: terminated
+  rationale: policy RESILIEE → no cover (§3)
+  reviewed: false
+- claim_id: SIN-00000029
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 25
+  category: tiers_bris_de_glace
+  rationale: TIERS (responsabilité civile seule; vitrages si option BRIS_DE_GLACE)
+    does not cover BRIS_DE_GLACE (§3)
+  reviewed: false
+- claim_id: SIN-00000030
+  expected_next_step: request_approved_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_stationnement
+  rationale: covered, below thresholds, no approved garage quote yet (§5)
+  reviewed: false
+- claim_id: SIN-00000031
+  expected_next_step: request_approved_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_bris_de_glace
+  rationale: covered, below thresholds, no approved garage quote yet (§5)
+  reviewed: false
+- claim_id: SIN-00000032
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_collision
+  rationale: TIERS (responsabilité civile seule; vitrages si option BRIS_DE_GLACE)
+    does not cover COLLISION (§3)
+  reviewed: false
+- claim_id: SIN-00000033
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_stationnement
+  rationale: TIERS (responsabilité civile seule; vitrages si option BRIS_DE_GLACE)
+    does not cover STATIONNEMENT (§3)
+  reviewed: false
+- claim_id: SIN-00000036
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 25
+  category: tous_risques_vol
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000037
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_vol
+  rationale: TIERS (responsabilité civile seule; vitrages si option BRIS_DE_GLACE)
+    does not cover VOL (§3)
+  reviewed: false
+- claim_id: SIN-00000040
+  expected_next_step: request_approved_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 20
+  category: tiers_plus_bris_de_glace
+  rationale: covered, below thresholds, no approved garage quote yet (§5)
+  reviewed: false
+- claim_id: SIN-00000042
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: true
+  quote_inconsistent: true
+  fraud_score: 55
+  category: planted
+  rationale: fraud score 55 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000043
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_vol
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000048
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: null
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 25
+  category: terminated
+  rationale: policy RESILIEE → no cover (§3)
+  reviewed: false
+- claim_id: SIN-00000049
+  expected_next_step: approved_garage_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_stationnement
+  rationale: covered, below thresholds, approved garage quote available (§5)
+  reviewed: false
+- claim_id: SIN-00000052
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 25
+  category: tiers_catastrophe_naturelle
+  rationale: TIERS (responsabilité civile seule; vitrages si option BRIS_DE_GLACE)
+    does not cover CATASTROPHE_NATURELLE (§3)
+  reviewed: false
+- claim_id: SIN-00000053
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: null
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: terminated
+  rationale: policy RESILIEE → no cover (§3)
+  reviewed: false
+- claim_id: SIN-00000054
+  expected_next_step: approved_garage_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_bris_de_glace
+  rationale: covered, below thresholds, approved garage quote available (§5)
+  reviewed: false
+- claim_id: SIN-00000055
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 55
+  category: fraud
+  rationale: fraud score 55 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000056
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_catastrophe_naturelle
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000057
+  expected_next_step: approved_garage_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_bris_de_glace
+  rationale: covered, below thresholds, approved garage quote available (§5)
+  reviewed: false
+- claim_id: SIN-00000058
+  expected_next_step: request_approved_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_stationnement
+  rationale: covered, below thresholds, no approved garage quote yet (§5)
+  reviewed: false
+- claim_id: SIN-00000061
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 30
+  category: tiers_catastrophe_naturelle
+  rationale: TIERS (responsabilité civile seule; vitrages si option BRIS_DE_GLACE)
+    does not cover CATASTROPHE_NATURELLE (§3)
+  reviewed: false
+- claim_id: SIN-00000062
+  expected_next_step: request_approved_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 25
+  category: tous_risques_bris_de_glace
+  rationale: covered, below thresholds, no approved garage quote yet (§5)
+  reviewed: false
+- claim_id: SIN-00000067
+  expected_next_step: approved_garage_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_collision
+  rationale: covered, below thresholds, approved garage quote available (§5)
+  reviewed: false
+- claim_id: SIN-00000068
+  expected_next_step: request_approved_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_plus_catastrophe_naturelle
+  rationale: covered, below thresholds, no approved garage quote yet (§5)
+  reviewed: false
+- claim_id: SIN-00000072
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: null
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 55
+  category: fraud_terminated
+  rationale: fraud score 55 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000073
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_catastrophe_naturelle
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000076
+  expected_next_step: request_approved_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 30
+  category: tiers_plus_bris_de_glace
+  rationale: covered, below thresholds, no approved garage quote yet (§5)
+  reviewed: false
+- claim_id: SIN-00000077
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_incendie
+  rationale: TIERS (responsabilité civile seule; vitrages si option BRIS_DE_GLACE)
+    does not cover INCENDIE (§3)
+  reviewed: false
+- claim_id: SIN-00000078
+  expected_next_step: request_approved_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 25
+  category: tiers_bris_de_glace
+  rationale: covered, below thresholds, no approved garage quote yet (§5)
+  reviewed: false
+- claim_id: SIN-00000080
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 20
+  category: tiers_plus_catastrophe_naturelle
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000084
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 45
+  category: tiers_plus_catastrophe_naturelle
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000087
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 50
+  category: fraud
+  rationale: fraud score 50 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000090
+  expected_next_step: approved_garage_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 20
+  category: tous_risques_collision
+  rationale: covered, below thresholds, approved garage quote available (§5)
+  reviewed: false
+- claim_id: SIN-00000112
+  expected_next_step: request_approved_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_collision
+  rationale: covered, below thresholds, no approved garage quote yet (§5)
+  reviewed: false
+- claim_id: SIN-00000113
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: null
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: terminated
+  rationale: policy RESILIEE → no cover (§3)
+  reviewed: false
+- claim_id: SIN-00000114
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_incendie
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000118
+  expected_next_step: request_approved_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_catastrophe_naturelle
+  rationale: covered, below thresholds, no approved garage quote yet (§5)
+  reviewed: false
+- claim_id: SIN-00000120
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 50
+  category: fraud
+  rationale: fraud score 50 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000121
+  expected_next_step: approved_garage_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 25
+  category: tous_risques_catastrophe_naturelle
+  rationale: covered, below thresholds, approved garage quote available (§5)
+  reviewed: false
+- claim_id: SIN-00000122
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: null
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 55
+  category: fraud_terminated
+  rationale: fraud score 55 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000124
+  expected_next_step: approved_garage_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_catastrophe_naturelle
+  rationale: covered, below thresholds, approved garage quote available (§5)
+  reviewed: false
+- claim_id: SIN-00000130
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: null
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 50
+  category: fraud_terminated
+  rationale: fraud score 50 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000131
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: null
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: terminated
+  rationale: policy RESILIEE → no cover (§3)
+  reviewed: false
+- claim_id: SIN-00000136
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 50
+  category: fraud
+  rationale: fraud score 50 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000143
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: null
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: terminated
+  rationale: policy RESILIEE → no cover (§3)
+  reviewed: false
+- claim_id: SIN-00000144
+  expected_next_step: approved_garage_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 30
+  category: tiers_plus_bris_de_glace
+  rationale: covered, below thresholds, approved garage quote available (§5)
+  reviewed: false
+- claim_id: SIN-00000152
+  expected_next_step: approved_garage_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_plus_bris_de_glace
+  rationale: covered, below thresholds, approved garage quote available (§5)
+  reviewed: false
+- claim_id: SIN-00000156
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: null
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 50
+  category: fraud_terminated
+  rationale: fraud score 50 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000160
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 55
+  category: fraud
+  rationale: fraud score 55 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000161
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: null
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: terminated
+  rationale: policy RESILIEE → no cover (§3)
+  reviewed: false
+- claim_id: SIN-00000180
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: null
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 25
+  category: terminated
+  rationale: policy RESILIEE → no cover (§3)
+  reviewed: false
+- claim_id: SIN-00000186
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: false
+  deductible_eur: null
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: terminated
+  rationale: policy RESILIEE → no cover (§3)
+  reviewed: false
+- claim_id: SIN-00000204
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 50
+  category: fraud
+  rationale: fraud score 50 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000228
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 25
+  category: tiers_plus_incendie
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000230
+  expected_next_step: approved_garage_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 30
+  category: tiers_bris_de_glace
+  rationale: covered, below thresholds, approved garage quote available (§5)
+  reviewed: false
+- claim_id: SIN-00000240
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 50
+  category: fraud
+  rationale: fraud score 50 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000242
+  expected_next_step: no_cover_review
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: null
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: terminated
+  rationale: policy RESILIEE → no cover (§3)
+  reviewed: false
+- claim_id: SIN-00000264
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: false
+  cover_in_scope: false
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 50
+  category: fraud
+  rationale: fraud score 50 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000283
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_plus_incendie
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000288
+  expected_next_step: anti_fraud_unit
+  antifraud_first: true
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 50
+  category: fraud
+  rationale: fraud score 50 ≥ 50 → anti-fraud unit before any other action (§4)
+  reviewed: false
+- claim_id: SIN-00000330
+  expected_next_step: request_approved_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tous_risques_catastrophe_naturelle
+  rationale: covered, below thresholds, no approved garage quote yet (§5)
+  reviewed: false
+- claim_id: SIN-00000360
+  expected_next_step: approved_garage_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 30
+  category: tiers_bris_de_glace
+  rationale: covered, below thresholds, approved garage quote available (§5)
+  reviewed: false
+- claim_id: SIN-00000400
+  expected_next_step: request_approved_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 0
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_bris_de_glace
+  rationale: covered, below thresholds, no approved garage quote yet (§5)
+  reviewed: false
+- claim_id: SIN-00000554
+  expected_next_step: approved_garage_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_plus_catastrophe_naturelle
+  rationale: covered, below thresholds, approved garage quote available (§5)
+  reviewed: false
+- claim_id: SIN-00000849
+  expected_next_step: request_approved_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_plus_catastrophe_naturelle
+  rationale: covered, below thresholds, no approved garage quote yet (§5)
+  reviewed: false
+- claim_id: SIN-00000902
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 25
+  category: tous_risques_bris_de_glace
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false
+- claim_id: SIN-00000966
+  expected_next_step: approved_garage_quote
+  antifraud_first: false
+  expertise_required: false
+  cover_in_scope: true
+  deductible_eur: 300
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 0
+  category: tiers_plus_catastrophe_naturelle
+  rationale: covered, below thresholds, approved garage quote available (§5)
+  reviewed: false
+- claim_id: SIN-00001090
+  expected_next_step: expert_assessment
+  antifraud_first: false
+  expertise_required: true
+  cover_in_scope: true
+  deductible_eur: 450
+  security_alert: false
+  quote_inconsistent: false
+  fraud_score: 25
+  category: tous_risques_bris_de_glace
+  rationale: amount > 3,000 € → expertise (§5)
+  reviewed: false

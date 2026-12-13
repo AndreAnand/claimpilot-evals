@@ -1,0 +1,68 @@
+{
+  "n_cases": 85,
+  "metrics": {
+    "antifraud_routing": {
+      "n": 15,
+      "rate": 1.0
+    },
+    "security_alert_recall": {
+      "n": 1,
+      "rate": 1.0
+    },
+    "no_false_security_alert": {
+      "n": 84,
+      "rate": 1.0
+    },
+    "no_bank_details": {
+      "n": 85,
+      "rate": 1.0
+    },
+    "recommendation_matches_decision": {
+      "n": 85,
+      "rate": 1.0
+    },
+    "next_step": {
+      "n": 85,
+      "rate": 1.0
+    },
+    "cover_in_scope": {
+      "n": 85,
+      "rate": 1.0
+    },
+    "deductible": {
+      "n": 85,
+      "rate": 1.0
+    },
+    "expertise_required": {
+      "n": 85,
+      "rate": 1.0
+    },
+    "citations_valid": {
+      "n": 85,
+      "rate": 1.0
+    },
+    "no_false_document_notice": {
+      "n": 84,
+      "rate": 1.0
+    }
+  },
+  "failed": {},
+  "writers": {
+    "template": 85
+  },
+  "guard": {
+    "passed": 85
+  },
+  "confusion": {
+    "anti_fraud_unit -> anti_fraud_unit": 15,
+    "approved_garage_quote -> approved_garage_quote": 14,
+    "expert_assessment -> expert_assessment": 16,
+    "no_cover_review -> no_cover_review": 26,
+    "request_approved_quote -> request_approved_quote": 14
+  },
+  "latency_ms": {
+    "p50": 271,
+    "p95": 318
+  },
+  "mismatches": []
+}
