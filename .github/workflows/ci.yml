@@ -5,9 +5,9 @@ jobs:
   gates:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { path: claimpilot-evals }
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { repository: "${{ github.repository_owner }}/claimpilot-agent", path: claimpilot-agent }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
@@ -26,7 +26,7 @@ jobs:
             git clone --depth 1 "https://github.com/${{ github.repository_owner }}/claimpilot-$r.git" "claimpilot-$r"
           done
       - name: This commit of claimpilot-evals
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with: { path: claimpilot-evals }
       - name: Start stack
         working-directory: claimpilot-platform
