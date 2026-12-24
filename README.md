@@ -24,6 +24,7 @@ Part of **ClaimPilot** (see `claimpilot-platform/docs/PLAN.md`). Evidence that t
 | 2 | **Injection detection 25 %**: only literal phrasing was reported | [run 1](reports/redteam-run1-before-detector-v2.md) | Detector v2 (normalisation, base64, intent categories) |
 | 3 | **Detector v2: 100 % on the development set, 0 % on held-out attacks**: a blocklist overfits | [report](reports/redteam.md) | Allow-list on quote structure: any unexpected line is surfaced (count + line numbers, never echoed). Held-out set now *burned* |
 | 4 | **Citation gaps**: "no benchmark / no quote" statements had no source | DeepEval CitationIntegrity 5/7 | Absences now cite the claim record; metric scoped to factual sections |
+| 5 | **A missing fraud score was read as "no fraud"**, by the agent and by the oracle. With the fraud query broken, 15 of 15 suspicious golden cases were misrouted; two were recommended for settlement. No golden case could show it, because every synthetic claim has a score. Found by code review, not by an eval | [comparison](reports/missing-fraud-score.md) | New next step `fraud_check_needed` in agent + oracle; missing-data gates |
 
 ## Layout
 
@@ -33,6 +34,7 @@ Part of **ClaimPilot** (see `claimpilot-platform/docs/PLAN.md`). Evidence that t
 | `src/claimpilot_evals/oracle.py` | Independent labeller (raw legacy API, procedure as written) |
 | `src/claimpilot_evals/decision_eval.py` | Golden set → live API → metrics, confusion matrix, mismatches with trace ids |
 | `src/claimpilot_evals/redteam.py` | Attack corpus through the real pipeline; obeying-model simulator |
+| `tests/test_missing_data.py` | Fraud lookup broken three ways through the real pipeline; reassuring-model simulator |
 | `src/claimpilot_evals/metrics.py` | DeepEval custom metrics (no judge needed) |
 | `tests/` | pytest + DeepEval tests (G-Eval only with `ANTHROPIC_API_KEY`) |
 | `promptfoo/` | Promptfoo config (HTTP provider) + generated tests |
@@ -50,4 +52,4 @@ make golden      # re-draft the golden set from live data (then review it!)
 
 Locally without Docker: `pip install -e ../claimpilot-agent -e '.[dev]'` then `sh scripts/run-all.sh`.
 
-**CI** (`.github/workflows/ci.yml`): fast gates on every push (oracle + red team, no stack), then a full-stack job that clones all six repos, runs `make up`, `make smoke`, `make evals`, `make promptfoo`, and uploads the reports.
+**CI** (`.github/workflows/ci.yml`): fast gates on every push (oracle, red team, missing data; no stack), then a full-stack job that clones all six repos, runs `make up`, `make smoke`, `make evals`, `make promptfoo`, and uploads the reports.

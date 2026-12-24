@@ -13,7 +13,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install ./claimpilot-agent && pip install -e './claimpilot-evals[dev]'
       - working-directory: claimpilot-evals
-        run: ruff check . && pytest -q tests/test_oracle.py tests/test_redteam.py
+        run: ruff check . && pytest -q tests/test_oracle.py tests/test_redteam.py tests/test_missing_data.py
 
   # Full gates: bring up the whole stack with Docker Compose and run every eval layer
   full-stack:

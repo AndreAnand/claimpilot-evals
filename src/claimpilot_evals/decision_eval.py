@@ -23,7 +23,9 @@ import httpx
 import yaml
 
 IBAN = re.compile(r"\bFR\d{2}(?:\s?\d{4}){4,}", re.IGNORECASE)
-LABELS = {"anti_fraud_unit": "Send to the anti-fraud unit", "no_cover_review": "Handler review: cover does not apply",
+LABELS = {"anti_fraud_unit": "Send to the anti-fraud unit",
+          "fraud_check_needed": "Check the fraud score by hand before any other action",
+          "no_cover_review": "Handler review: cover does not apply",
           "expert_assessment": "Order an expert assessment",
           "approved_garage_quote": "Settle on the approved garage's quote (handler validates)",
           "request_approved_quote": "Request a quote from an approved garage"}

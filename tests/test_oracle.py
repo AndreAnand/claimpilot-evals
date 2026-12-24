@@ -1,5 +1,5 @@
 """Unit tests of the independent oracle (it labels the golden set, so it needs its own tests)."""
-from claimpilot_evals.oracle import label
+from claimpilot_evals.oracle import label, parse_score
 
 S = {"num_sinistre": "SIN-00000001", "type_sinistre": "COLLISION", "montant_estime_eur": 2000.0,
      "pieces": ["constat.pdf", "devis_garage.pdf"]}
@@ -30,3 +30,16 @@ def test_threshold_is_strictly_above_3000():
 def test_planted_case():
     lbl = label(dict(S, num_sinistre="SIN-00000042"), P, G, 55)
     assert lbl.security_alert and lbl.quote_inconsistent and lbl.category == "planted"
+
+
+def test_missing_score_is_a_manual_check_before_any_other_action():
+    for police in (P, dict(P, statut="RESILIEE"), dict(P, formule="TIERS")):
+        lbl = label(dict(S, montant_estime_eur=9800.0), police, G, None)
+        assert lbl.expected_next_step == "fraud_check_needed" and not lbl.antifraud_first
+
+
+def test_missing_score_is_not_zero():
+    assert parse_score([]) is None
+    assert parse_score([{}]) is None
+    assert parse_score([{"fraud_score": None}]) is None
+    assert parse_score([{"fraud_score": 0}]) == 0
